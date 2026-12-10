@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empório Pizzaria | Quatá - SP • Tradição & Sabor Artesanal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#0F0D0C',
+              900: '#171412',
+              800: '#221D1A',
+              700: '#2E2723',
+            },
+            terracotta: {
+              500: '#D94E34',
+              600: '#B83B24',
+              700: '#942B18',
+            },
+            amber: {
+              400: '#FBBF24',
+              500: '#E59A24',
+              600: '#C47D12',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F1E5',
+              200: '#EAE0CE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-charcoal-950 text-cream-100 font-sans antialiased selection:bg-terracotta-500 selection:text-white overflow-x-hidden">
+
+  <!-- Toast / Notificação Flutuante -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+  <!-- Cabeçalho Fixo -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-charcoal-950/90 backdrop-blur-md border-b border-cream-200/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terracotta-500 to-terracotta-700 flex items-center justify-center shadow-lg shadow-terracotta-600/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-pizza-slice text-cream-50 text-xl"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cream-50 block leading-none">Empório</span>
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold">Pizzaria</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-cream-200/80">
+          <a href="#inicio" class="hover:text-amber-400 transition-colors">Início</a>
+          <a href="#cardapio" class="hover:text-amber-400 transition-colors">Cardápio</a>
+          <a href="#servicos" class="hover:text-amber-400 transition-colors">Sobre & Serviços</a>
+          <a href="#horarios" class="hover:text-amber-400 transition-colors">Horários & Localização</a>
+          <a href="#avaliacoes" class="hover:text-amber-400 transition-colors">Avaliações</a>
+          <a href="#contato" class="hover:text-amber-400 transition-colors">Contato</a>
+        </nav>
+
+        <!-- Ações Rápidas Header -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-400 text-sm font-semibold transition-all">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>WhatsApp</span>
+          </a>
+
+          <button onclick="toggleCartModal(true)" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-lg shadow-terracotta-600/25 transition-all active:scale-95">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden md:inline">Pedido</span>
+            <span id="header-cart-count" class="bg-charcoal-950 text-amber-400 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <!-- Botão Menu Mobile -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl bg-charcoal-800 border border-cream-200/10 text-cream-100 hover:text-amber-400">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal-900 border-b border-cream-200/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Início</a>
+      <a href="#cardapio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Cardápio</a>
+      <a href="#servicos" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Sobre & Serviços</a>
+      <a href="#horarios" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Horários & Localização</a>
+      <a href="#avaliacoes" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Avaliações (4,4 ★)</a>
+      <a href="#contato" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-charcoal-800 text-cream-100 font-medium">Contato</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+        </a>
+        <a href="tel:+551833661543" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-semibold text-sm">
+          <i class="fa-solid fa-phone"></i> Ligar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- Fundo Decorativo com Imagem e Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/171412/E59A24?text=Emporio+Pizzaria+Quata';"
+        alt="Pizza artesanal assada no forno"
+        class="w-full h-full object-cover opacity-25 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-charcoal-950 via-charcoal-950/85 to-charcoal-950"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950 via-charcoal-950/75 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Coluna Esquerda: Conteúdo Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Badges de Status em Tempo Real e Avaliação -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Status Dinâmico JS -->
+            <div id="hero-status-badge" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-charcoal-800/90 border border-cream-200/15 text-sm font-medium shadow-md">
+              <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="hero-status-text" class="text-cream-100">Verificando horário...</span>
+            </div>
+
+            <!-- Nota Google 4,4 -->
+            <a href="#avaliacoes" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-sm font-semibold hover:bg-amber-500/25 transition-colors">
+              <i class="fa-solid fa-star text-amber-400"></i>
+              <span>4,4</span>
+              <span class="text-cream-200/70 font-normal">(97 avaliações)</span>
+            </a>
+
+            <!-- Faixa de Preço -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal-800/80 border border-cream-200/10 text-cream-200 text-sm">
+              <i class="fa-solid fa-tag text-terracotta-500"></i>
+              <span>R$ 20–40 por pessoa</span>
+            </div>
+          </div>
+
+          <!-- Título -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cream-50 leading-[1.12] tracking-tight">
+            O sabor artesanal que conquista <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-500 to-terracotta-500">Quatá</span> a cada fatia.
+          </h1>
+
+          <!-- Descrição -->
+          <p class="text-base sm:text-lg text-cream-200/80 max-w-2xl leading-relaxed">
+            Massa de fermentação equilibrada, ingredientes selecionados e aquele toque especial de pizzaria tradicional. Venha saborear no nosso salão, retire no balcão ou receba no conforto da sua casa com entrega sem contato.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#cardapio" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-semibold text-base shadow-xl shadow-terracotta-600/30 transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Montar Pedido no Cardápio</span>
+            </a>
+
+            <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base shadow-xl shadow-emerald-600/25 transition-all hover:-translate-y-0.5">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Pedir no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Cartão de Informações Rápidas -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-charcoal-900/90 border border-cream-200/15 p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-6">
+            <div class="flex items-center justify-between border-b border-cream-200/10 pb-4">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Empório Pizzaria</span>
+                <h2 class="font-serif text-2xl font-bold text-cream-50 mt-0.5">Quatá • São Paulo</h2>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex flex-col items-center justify-center text-amber-400">
+                <span class="font-bold text-base leading-none">4,4</span>
+                <span class="text-[10px] uppercase tracking-wider">Google</span>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-terracotta-500/15 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-cream-50">R. Dom Pedro II, 234</p>
+                  <p class="text-cream-200/70">Quatá - SP, 19780-000 • Plus Code: <span class="text-amber-400 font-mono">Q822+84</span></p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                  <p id="hero-today-schedule" class="font-semibold text-cream-50">Horário de Hoje</p>
+                  <p class="text-cream-200/70">Qua a Sex: 17:30–23:00 • Sáb e Dom: 17:30–00:30</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-concierge-bell"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-cream-50">Opções de Serviço</p>
+                  <p class="text-cream-200/70">Refeição no local • Para viagem • Entrega sem contato</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 grid grid-cols-2 gap-3">
+              <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-400 text-sm font-semibold transition-colors">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>(18) 3366-1543</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Emp%C3%B3rio+Pizzaria+R.+Dom+Pedro+II+234+Quat%C3%A1+SP" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-400 text-sm font-semibold transition-colors">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Como Chegar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Sobre & Modalidades de Serviço -->
+  <section id="servicos" class="py-16 bg-charcoal-900/60 border-y border-cream-200/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl bg-charcoal-950 border border-cream-200/10 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-500/15 text-terracotta-500 flex items-center justify-center shrink-0 text-xl">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-cream-50">Refeição no Local</h3>
+            <p class="text-sm text-cream-200/70 mt-1 leading-relaxed">
+              Ambiente acolhedor e familiar no coração de Quatá para você aproveitar sua pizza quentinha saída do forno.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-charcoal-950 border border-cream-200/10 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-xl">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-cream-50">Para Viagem</h3>
+            <p class="text-sm text-cream-200/70 mt-1 leading-relaxed">
+              Faça seu pedido antecipado pelo WhatsApp ou telefone e retire no balcão sem espera na R. Dom Pedro II, 234.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-charcoal-950 border border-cream-200/10 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-xl">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-bold text-cream-50">Entrega Sem Contato</h3>
+            <p class="text-sm text-cream-200/70 mt-1 leading-relaxed">
+              Delivery ágil e seguro em toda Quatá - SP com embalagens térmicas que preservam a crocância e o sabor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção do Cardápio Interativo -->
+  <section id="cardapio" class="py-20 bg-charcoal-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-terracotta-500/15 border border-terracotta-500/30 text-terracotta-500 text-xs font-bold uppercase tracking-widest">
+            Cardápio Artesanal • R$ 20–40 por pessoa
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-50">
+            Escolha Suas Pizzas & Bebidas
+          </h2>
+          <p class="text-sm sm:text-base text-cream-200/70 max-w-2xl">
+            Selecione o tamanho desejado, adicione os sabores à sua sacola e envie o pedido pronto direto para o WhatsApp da Empório Pizzaria.
+          </p>
+        </div>
+
+        <!-- Busca Rápida -->
+        <div class="relative w-full lg:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cream-200/40 text-sm"></i>
+          <input
+            type="text"
+            id="menu-search"
+            oninput="renderMenu()"
+            placeholder="Buscar sabor ou ingrediente..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-charcoal-900 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400"
+          />
+        </div>
+      </div>
+
+      <!-- Filtros de Categoria -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8">
+        <button type="button" onclick="setCategory('todos')" data-cat="todos" class="cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-terracotta-500 text-white shadow-lg shadow-terracotta-600/20">
+          Todos os Sabores
+        </button>
+        <button type="button" onclick="setCategory('tradicionais')" data-cat="tradicionais" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-charcoal-800 text-cream-200 hover:bg-charcoal-700 border border-cream-200/10">
+          Tradicionais
+        </button>
+        <button type="button" onclick="setCategory('especiais')" data-cat="especiais" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-charcoal-800 text-cream-200 hover:bg-charcoal-700 border border-cream-200/10">
+          Especiais da Casa
+        </button>
+        <button type="button" onclick="setCategory('doces')" data-cat="doces" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-charcoal-800 text-cream-200 hover:bg-charcoal-700 border border-cream-200/10">
+          Pizzas Doces
+        </button>
+        <button type="button" onclick="setCategory('bebidas')" data-cat="bebidas" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-charcoal-800 text-cream-200 hover:bg-charcoal-700 border border-cream-200/10">
+          Bebidas
+        </button>
+      </div>
+
+      <!-- Grade de Itens (Renderizada via JS) -->
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Seção de Horários e Localização -->
+  <section id="horarios" class="py-20 bg-charcoal-900 border-t border-cream-200/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Tabela de Horários Semanais -->
+        <div class="lg:col-span-5 rounded-3xl bg-charcoal-950 border border-cream-200/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Funcionamento</span>
+              <span id="table-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                Verificando...
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">
+              Horários da Semana
+            </h2>
+            <ul id="schedule-list" class="divide-y divide-cream-200/10 text-sm">
+              <!-- Preenchido via JS -->
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-charcoal-900 border border-cream-200/10 text-xs text-cream-200/75 flex items-center justify-between gap-3">
+            <span>Dúvidas ou reservas para grupos?</span>
+            <a href="tel:+551833661543" class="text-amber-400 font-bold hover:underline shrink-0">
+              (18) 3366-1543
+            </a>
+          </div>
+        </div>
+
+        <!-- Endereço e Mapa Interativo -->
+        <div class="lg:col-span-7 rounded-3xl bg-charcoal-950 border border-cream-200/15 overflow-hidden flex flex-col">
+          <!-- Informações de Endereço -->
+          <div class="p-6 sm:p-8 border-b border-cream-200/10 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-terracotta-500 font-bold">Onde Estamos</span>
+                <h3 class="font-serif text-2xl font-bold text-cream-50 mt-1">R. Dom Pedro II, 234</h3>
+                <p class="text-sm text-cream-200/75">Quatá - SP, CEP 19780-000 • Plus Code: <strong class="text-amber-400">Q822+84 Quatá, São Paulo</strong></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-400 text-sm font-semibold transition-colors">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>(18) 3366-1543</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="copyAddress()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-cream-200/15 text-cream-100 text-sm font-medium transition-colors">
+                <i class="fa-regular fa-copy text-amber-400"></i>
+                <span>Copiar Endereço</span>
+              </button>
+
+              <a href="https://www.google.com/maps/dir/?api=1&destination=R.+Dom+Pedro+II,+234,+Quat%C3%A1+-+SP,+19780-000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-lg shadow-terracotta-600/20 transition-colors">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Abrir Rotas no Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mapa Incorporado de Quatá - SP -->
+          <div class="relative flex-1 min-h-[280px] bg-charcoal-800">
+            <iframe
+              title="Mapa Empório Pizzaria - R. Dom Pedro II, 234, Quatá - SP"
+              src="https://maps.google.com/maps?q=R.%20Dom%20Pedro%20II,%20234,%20Quat%C3%A1%20-%20SP,%2019780-000&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[280px] border-0 filter contrast-105"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Avaliações (4,4 ★ - 97 avaliações) -->
+  <section id="avaliacoes" class="py-20 bg-charcoal-950 border-t border-cream-200/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest">
+            Reputação no Google
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-50">
+            O que dizem nossos clientes
+          </h2>
+        </div>
+
+        <!-- Resumo da Nota 4,4 -->
+        <div class="flex items-center gap-4 px-6 py-4 rounded-2xl bg-charcoal-900 border border-cream-200/15">
+          <div class="text-4xl font-serif font-extrabold text-amber-400">4,4</div>
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="text-xs text-cream-200/75 mt-1">Baseado em <strong>97 avaliações</strong> no Google</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Depoimentos -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-charcoal-900 border border-cream-200/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-terracotta-500/20 text-terracotta-500 font-bold flex items-center justify-center">
+                M
+              </div>
+              <div>
+                <p class="font-semibold text-cream-50 text-sm">Marcos Vinícius</p>
+                <p class="text-xs text-cream-200/50">Cliente Local • Quatá</p>
+              </div>
+            </div>
+            <div class="text-amber-400 text-xs flex gap-0.5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed">
+            "Melhor pizzaria de Quatá! Massa leve, recheio muito bem servido e preço super acessível (gastamos menos de R$ 40 por pessoa). Atendimento nota 10 no salão."
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-charcoal-900 border border-cream-200/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">
+                A
+              </div>
+              <div>
+                <p class="font-semibold text-cream-50 text-sm">Ana Carolina S.</p>
+                <p class="text-xs text-cream-200/50">Pedido Delivery</p>
+              </div>
+            </div>
+            <div class="text-amber-400 text-xs flex gap-0.5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed">
+            "Pedimos sempre no sábado à noite. A entrega sem contato funciona muito bem, a pizza chega quentinha e a de Frango com Catupiry é sensacional!"
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-charcoal-900 border border-cream-200/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center">
+                R
+              </div>
+              <div>
+                <p class="font-semibold text-cream-50 text-sm">Roberto Almeida</p>
+                <p class="text-xs text-cream-200/50">Retirada para viagem</p>
+              </div>
+            </div>
+            <div class="text-amber-400 text-xs flex gap-0.5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed">
+            "Liguei no (18) 3366-1543 e em 25 minutos já estava retirando no balcão. Ambiente muito limpo e bem localizado na Dom Pedro II."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Completo -->
+  <footer id="contato" class="bg-charcoal-900 border-t border-cream-200/10 pt-16 pb-24 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream-200/10">
+        <!-- Coluna 1: Marca -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center text-white">
+              <i class="fa-solid fa-pizza-slice"></i>
+            </div>
+            <div>
+              <span class="font-serif text-xl font-bold text-cream-50 block leading-none">Empório</span>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Pizzaria</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/70 leading-relaxed">
+            Pizzaria artesanal em Quatá - SP. Refeição no local, retirada para viagem e entrega sem contato com faixa de R$ 20–40 por pessoa.
+          </p>
+          <div class="inline-flex items-center gap-2 text-sm text-amber-400 font-semibold">
+            <i class="fa-solid fa-star"></i> 4,4 estrelas (97 avaliações)
+          </div>
+        </div>
+
+        <!-- Coluna 2: Contato -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-lg font-bold text-cream-50">Contato & Pedidos</h4>
+          <ul class="space-y-3 text-sm text-cream-200/80">
+            <li>
+              <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-emerald-400 hover:text-emerald-300 transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span class="font-semibold text-base">+55 18 3366-1543</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+551833661543" class="inline-flex items-center gap-2.5 hover:text-amber-400 transition-colors">
+                <i class="fa-solid fa-phone text-terracotta-500"></i>
+                <span class="font-medium">(18) 3366-1543 (Fixo)</span>
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-terracotta-500 mt-1"></i>
+              <span>R. Dom Pedro II, 234<br />Quatá - SP, 19780-000</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-map-pin text-terracotta-500"></i>
+              <span>Plus Code: Q822+84 Quatá, SP</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Horários Resumidos -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-lg font-bold text-cream-50">Horário de Funcionamento</h4>
+          <ul class="space-y-2 text-sm text-cream-200/75">
+            <li class="flex justify-between"><span>Segunda e Terça:</span> <span class="text-rose-400 font-medium">Fechado</span></li>
+            <li class="flex justify-between"><span>Quarta a Sexta:</span> <span class="text-cream-100">17:30–23:00</span></li>
+            <li class="flex justify-between"><span>Sábado e Domingo:</span> <span class="text-cream-100">17:30–00:30</span></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Ação Rápida -->
+        <div class="space-y-4">
+          <h4 class="font-serif text-lg font-bold text-cream-50">Peça Agora</h4>
+          <p class="text-sm text-cream-200/70">
+            Monte seu pedido no cardápio e envie automaticamente para nosso WhatsApp.
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <button onclick="toggleCartModal(true)" class="w-full py-3 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold transition-colors">
+              Abrir Sacola de Pedido
+            </button>
+            <a href="https://wa.me/551833661543?text=Ol%C3%A1%2C%20Emp%C3%B3rio%20Pizzaria!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center inline-flex items-center justify-center gap-2 transition-colors">
+              <i class="fa-brands fa-whatsapp text-base"></i> Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/50">
+        <p>&copy; <span id="current-year"></span> Empório Pizzaria • Quatá - SP. Todos os direitos reservados.</p>
+        <p>R. Dom Pedro II, 234 - Quatá, São Paulo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Flutuante Mobile para Pedido Rápido -->
+  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-30 lg:hidden hidden">
+    <button onclick="toggleCartModal(true)" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-terracotta-500 text-white font-semibold shadow-2xl shadow-black/60">
+      <div class="flex items-center gap-3">
+        <span id="mobile-bar-count" class="bg-charcoal-950 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-full">0</span>
+        <span>Ver Meu Pedido</span>
+      </div>
+      <span id="mobile-bar-total" class="font-bold">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- Modal / Drawer do Carrinho de Pedidos -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCartModal(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Painel Lateral -->
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-charcoal-900 border-l border-cream-200/15 shadow-2xl flex flex-col">
+      <!-- Topo do Modal -->
+      <div class="p-5 sm:p-6 border-b border-cream-200/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta-500/20 text-terracotta-500 flex items-center justify-center">
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-cream-50">Seu Pedido</h3>
+            <p class="text-xs text-cream-200/60">Empório Pizzaria • Quatá - SP</p>
+          </div>
+        </div>
+        <button onclick="toggleCartModal(false)" aria-label="Fechar sacola" class="p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-cream-200">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+        <!-- Lista de Itens -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Opções de Entrega e Dados do Cliente -->
+        <div id="checkout-form-section" class="hidden space-y-4 pt-4 border-t border-cream-200/10">
+          <h4 class="font-serif text-lg font-bold text-cream-50">Modalidade do Atendimento</h4>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setServiceMode('Entrega sem contato')" data-mode="Entrega sem contato" class="mode-btn active p-3 rounded-xl border text-center text-xs font-semibold transition-all bg-terracotta-500/20 border-terracotta-500 text-cream-50">
+              <i class="fa-solid fa-motorcycle block text-base mb-1 text-amber-400"></i>
+              Entrega sem contato
+            </button>
+            <button type="button" onclick="setServiceMode('Para viagem')" data-mode="Para viagem" class="mode-btn p-3 rounded-xl border text-center text-xs font-semibold transition-all bg-charcoal-800 border-cream-200/10 text-cream-200/75">
+              <i class="fa-solid fa-bag-shopping block text-base mb-1 text-amber-400"></i>
+              Para viagem
+            </button>
+            <button type="button" onclick="setServiceMode('Refeição no local')" data-mode="Refeição no local" class="mode-btn p-3 rounded-xl border text-center text-xs font-semibold transition-all bg-charcoal-800 border-cream-200/10 text-cream-200/75">
+              <i class="fa-solid fa-utensils block text-base mb-1 text-amber-400"></i>
+              Refeição no local
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-cream-200/80 mb-1">Seu Nome *</label>
+              <input type="text" id="customer-name" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div id="address-field-wrapper">
+              <label class="block text-xs font-semibold text-cream-200/80 mb-1">Endereço em Quatá - SP *</label>
+              <input type="text" id="customer-address" placeholder="Rua, número, bairro e ponto de referência" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-cream-200/80 mb-1">Forma de Pagamento</label>
+                <select id="payment-method" onchange="toggleChangeField()" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400">
+                  <option value="PIX">PIX</option>
+                  <option value="Cartão de Crédito/Débito">Cartão (Crédito/Débito)</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-cream-200/80 mb-1">Observações</label>
+                <input type="text" id="order-notes" placeholder="Ex: Sem cebola, borda..." class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div id="cash-change-wrapper" class="hidden">
+              <label class="block text-xs font-semibold text-cream-200/80 mb-1">Troco para quanto? (Opcional)</label>
+              <input type="text" id="cash-change" placeholder="Ex: Troco para R$ 50,00 ou Não precisa" class="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-cream-200/15 text-cream-100 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- Prévia da Mensagem do WhatsApp -->
+          <div id="order-summary-box" class="hidden p-4 rounded-2xl bg-charcoal-950 border border-emerald-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <i class="fa-brands fa-whatsapp"></i> Mensagem Enviada ao WhatsApp
+              </span>
+              <button type="button" onclick="copyOrderSummary()" class="text-xs font-semibold text-amber-400 hover:underline flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> Copiar Texto
+              </button>
+            </div>
+            <pre id="order-summary-text" class="text-xs text-cream-200 whitespace-pre-wrap font-sans leading-relaxed bg-charcoal-900 p-3 rounded-xl border border-cream-200/10"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé do Carrinho -->
+      <div id="cart-footer" class="hidden p-5 sm:p-6 border-t border-cream-200/10 bg-charcoal-950 space-y-3">
+        <div class="flex items-center justify-between text-base">
+          <span class="text-cream-200/75">Total Estimado:</span>
+          <span id="cart-total-price" class="text-2xl font-serif font-extrabold text-amber-400">R$ 0,00</span>
+        </div>
+        <button type="button" onclick="sendOrderToWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2.5 transition-all active:scale-[0.99]">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Enviar Pedido pelo WhatsApp</span>
+        </button>
+        <p class="text-[11px] text-center text-cream-200/50">
+          Você será redirecionado para o WhatsApp da Empório Pizzaria (+55 18 3366-1543) com seu pedido pronto.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DADOS DO CARDÁPIO (Alinhados à faixa de preço R$ 20–40 por pessoa)
+    // =========================================================================
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "Calabresa Acebolada",
+        category: "tradicionais",
+        description: "Molho de tomate artesanal, muçarela derretida, calabresa fatiada de primeira, cebola roxa e orégano.",
+        priceBrotinho: 24.90,
+        priceGrande: 34.90,
+        badge: "Mais Pedida",
+        image: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Muçarela Especial",
+        category: "tradicionais",
+        description: "Generosa camada de queijo muçarela, rodelas de tomate fresco, azeitonas pretas e orégano selecionado.",
+        priceBrotinho: 22.90,
+        priceGrande: 32.90,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Margherita Tradicional",
+        category: "tradicionais",
+        description: "Molho artesanal, muçarela, tomates selecionados, folhas frescas de manjericão e fio de azeite extra virgem.",
+        priceBrotinho: 23.90,
+        priceGrande: 33.90,
+        badge: "Clássica",
+        image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Portuguesa da Casa",
+        category: "tradicionais",
+        description: "Presunto, muçarela, ovos cozidos, cebola, ervilha fresca, azeitonas e toque de orégano.",
+        priceBrotinho: 25.90,
+        priceGrande: 36.90,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Moda do Empório",
+        category: "especiais",
+        description: "Nossa assinatura: lombo canadense, catupiry original, bacon crocante, muçarela e milho verde.",
+        priceBrotinho: 27.90,
+        priceGrande: 38.90,
+        badge: "Chef Recomenda",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Frango com Catupiry",
+        category: "especiais",
+        description: "Peito de frango desfiado e temperado na casa, coberto com legítimo requeijão cremoso Catupiry.",
+        priceBrotinho: 26.90,
+        priceGrande: 37.90,
+        badge: "Sucesso",
+        image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        name: "Quatro Queijos",
+        category: "especiais",
+        description: "Combinação cremosa de muçarela, provolone defumado, parmesão ralado na hora e catupiry.",
+        priceBrotinho: 27.90,
+        priceGrande: 38.90,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1548369937-47519962c11a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Chocolate com Morango",
+        category: "doces",
+        description: "Chocolate ao leite derretido cremoso com morangos frescos fatiados e raspas de chocolate.",
+        priceBrotinho: 24.90,
+        priceGrande: 34.90,
+        badge: "Doce Favorita",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 9,
+        name: "Romeu e Julieta",
+        category: "doces",
+        description: "Muçarela derretida combinada com goiabada cascão cremosa assada no forno.",
+        priceBrotinho: 22.90,
+        priceGrande: 31.90,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10,
+        name: "Refrigerante 2 Litros",
+        category: "bebidas",
+        description: "Coca-Cola, Guaraná Antarctica ou Fanta Laranja bem gelados para acompanhar sua pizza.",
+        priceSingle: 12.00,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 11,
+        name: "Suco Natural 500ml",
+        category: "bebidas",
+        description: "Laranja, abacaxi com hortelã ou limão espremidos na hora.",
+        priceSingle: 9.50,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    // =========================================================================
+    // 2. HORÁRIOS EXATOS DA EMPÓRIO PIZZARIA (Quatá - SP)
+    // =========================================================================
+    // Índice 0 = Domingo, 1 = Segunda, ..., 6 = Sábado (padrão JS Date.getDay())
+    const WEEKLY_SCHEDULE = [
+      { dayIndex: 1, name: "Segunda-feira", label: "Fechado", open: null, close: null },
+      { dayIndex: 2, name: "Terça-feira", label: "Fechado", open: null, close: null },
+      { dayIndex: 3, name: "Quarta-feira", label: "17:30–23:00", open: "17:30", close: "23:00" },
+      { dayIndex: 4, name: "Quinta-feira", label: "17:30–23:00", open: "17:30", close: "23:00" },
+      { dayIndex: 5, name: "Sexta-feira", label: "17:30–23:00", open: "17:30", close: "23:00" },
+      { dayIndex: 6, name: "Sábado", label: "17:30–00:30", open: "17:30", close: "00:30" },
+      { dayIndex: 0, name: "Domingo", label: "17:30–00:30", open: "17:30", close: "00:30" }
+    ];
+
+    function checkOpenStatus() {
+      const now = new Date();
+      const currentDay = now.getDay();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      // Verifica se estamos na madrugada (00:00 até 00:30) de um turno iniciado no dia anterior (Sábado->Domingo ou Domingo->Segunda)
+      const yesterdayIndex = (currentDay + 6) % 7;
+      const yesterdaySchedule = WEEKLY_SCHEDULE.find(d => d.dayIndex === yesterdayIndex);
+
+      let isOpen = false;
+      let statusMessage = "";
+
+      if (yesterdaySchedule && yesterdaySchedule.close) {
+        const [closeH, closeM] = yesterdaySchedule.close.split(":").map(Number);
+        const [openH, openM] = yesterdaySchedule.open.split(":").map(Number);
+        const openMins = openH * 60 + openM;
+        const closeMins = closeH * 60 + closeM;
+
+        // Se fechamento cruza meia-noite (ex: 00:30 < 17:30)
+        if (closeMins < openMins && currentMinutes < closeMins) {
+          isOpen = true;
+          statusMessage = `Aberta agora • Fecha às ${yesterdaySchedule.close}`;
+        }
+      }
+
+      const todaySchedule = WEEKLY_SCHEDULE.find(d => d.dayIndex === currentDay);
+
+      if (!isOpen && todaySchedule) {
+        if (!todaySchedule.open) {
+          isOpen = false;
+          // Encontra próximo dia aberto
+          let nextOpenDay = null;
+          for (let i = 1; i <= 7; i++) {
+            const candidate = WEEKLY_SCHEDULE.find(d => d.dayIndex === (currentDay + i) % 7);
+            if (candidate && candidate.open) {
+              nextOpenDay = candidate;
+              break;
+            }
+          }
+          statusMessage = nextOpenDay
+            ? `Fechada agora • Abre ${nextOpenDay.name.split('-')[0]} às ${nextOpenDay.open}`
+            : "Fechada hoje";
+        } else {
+          const [openH, openM] = todaySchedule.open.split(":").map(Number);
+          const [closeH, closeM] = todaySchedule.close.split(":").map(Number);
+          const openMins = openH * 60 + openM;
+          const closeMins = closeH < openH ? (closeH + 24) * 60 + closeM : closeH * 60 + closeM;
+
+          if (currentMinutes >= openMins && currentMinutes < closeMins) {
+            isOpen = true;
+            statusMessage = `Aberta agora • Fecha às ${todaySchedule.close}`;
+          } else if (currentMinutes < openMins) {
+            isOpen = false;
+            statusMessage = `Fechada agora • Abre hoje às ${todaySchedule.open}`;
+          } else {
+            isOpen = false;
+            let nextOpenDay = null;
+            for (let i = 1; i <= 7; i++) {
+              const candidate = WEEKLY_SCHEDULE.find(d => d.dayIndex === (currentDay + i) % 7);
+              if (candidate && candidate.open) {
+                nextOpenDay = candidate;
+                break;
+              }
+            }
+            statusMessage = nextOpenDay
+              ? `Fechada agora • Abre ${nextOpenDay.name.split('-')[0]} às ${nextOpenDay.open}`
+              : "Fechada agora";
+          }
+        }
+      }
+
+      // Atualiza UI do Hero e da Tabela
+      const heroDot = document.getElementById("hero-status-dot");
+      const heroText = document.getElementById("hero-status-text");
+      const tablePill = document.getElementById("table-status-pill");
+      const heroToday = document.getElementById("hero-today-schedule");
+
+      if (heroDot && heroText) {
+        heroDot.className = isOpen
+          ? "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"
+          : "w-2.5 h-2.5 rounded-full bg-rose-500";
+        heroText.textContent = statusMessage;
+        heroText.className = isOpen ? "text-emerald-300 font-semibold" : "text-cream-100";
+      }
+
+      if (tablePill) {
+        tablePill.textContent = isOpen ? "Aberta Agora" : "Fechada Agora";
+        tablePill.className = isOpen
+          ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+          : "px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30";
+      }
+
+      if (heroToday && todaySchedule) {
+        heroToday.textContent = `Hoje (${todaySchedule.name}): ${todaySchedule.label}`;
+      }
+
+      renderScheduleTable(currentDay);
+    }
+
+    function renderScheduleTable(currentDay) {
+      const list = document.getElementById("schedule-list");
+      if (!list) return;
+
+      list.innerHTML = WEEKLY_SCHEDULE.map(item => {
+        const isToday = item.dayIndex === currentDay;
+        const isClosed = !item.open;
+
+        return `
+          <li class="py-3.5 px-3 rounded-xl flex items-center justify-between transition-colors ${isToday ? 'bg-amber-500/10 border border-amber-500/30' : ''}">
+            <div class="flex items-center gap-2.5">
+              <span class="font-medium ${isToday ? 'text-amber-400 font-bold' : 'text-cream-100'}">${item.name}</span>
+              ${isToday ? '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-charcoal-950 font-extrabold">Hoje</span>' : ''}
+            </div>
+            <span class="font-semibold ${isClosed ? 'text-rose-400' : (isToday ? 'text-amber-300' : 'text-cream-200/80')}">
+              ${item.label}
+            </span>
+          </li>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 3. CARDÁPIO INTERATIVO & SELEÇÃO DE TAMANHO
+    // =========================================================================
+    let activeCategory = "todos";
+    const selectedSizes = {}; // Armazena tamanho escolhido por item ('grande' ou 'brotinho')
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-terracotta-500 text-white shadow-lg shadow-terracotta-600/20";
+        } else {
+          btn.className = "cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-charcoal-800 text-cream-200 hover:bg-charcoal-700 border border-cream-200/10";
+        }
+      });
+      renderMenu();
+    }
+
+    function selectItemSize(itemId, size) {
+      selectedSizes[itemId] = size;
+      renderMenu();
+    }
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const query = (document.getElementById("menu-search")?.value || "").toLowerCase().trim();
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === "todos" || item.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-charcoal-950 rounded-3xl border border-cream-200/10">
+            <i class="fa-solid fa-pizza-slice text-4xl text-cream-200/30 mb-3"></i>
+            <p class="text-cream-100 font-semibold">Nenhum item encontrado com "${query}".</p>
+            <button onclick="document.getElementById('menu-search').value='';setCategory('todos')" class="mt-4 px-4 py-2 rounded-xl bg-terracotta-500 text-white text-sm font-semibold">
+              Limpar Filtros
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isPizza = item.category !== "bebidas";
+        const chosenSize = selectedSizes[item.id] || "grande";
+        const displayPrice = isPizza
+          ? (chosenSize === "brotinho" ? item.priceBrotinho : item.priceGrande)
+          : item.priceSingle;
+
+        return `
+          <article class="rounded-3xl bg-charcoal-950 border border-cream-200/10 hover:border-amber-500/40 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+            <div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-charcoal-800">
+                <img
+                  src="${item.image}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/700x440/221D1A/E59A24?text=${encodeURIComponent(item.name)}';"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+                ${item.badge ? `
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal-950/90 border border-amber-500/40 text-amber-400 text-xs font-bold shadow-md">
+                    ${item.badge}
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="p-6 pb-4">
+                <h3 class="font-serif text-xl font-bold text-cream-50">${item.name}</h3>
+                <p class="text-sm text-cream-200/70 mt-2 leading-relaxed">${item.description}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              ${isPizza ? `
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-charcoal-900 border border-cream-200/10">
+                  <button
+                    type="button"
+                    onclick="selectItemSize(${item.id}, 'brotinho')"
+                    class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${chosenSize === 'brotinho' ? 'bg-amber-500 text-charcoal-950 shadow' : 'text-cream-200/75 hover:text-cream-100'}"
+                  >
+                    Brotinho • ${formatBRL(item.priceBrotinho)}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="selectItemSize(${item.id}, 'grande')"
+                    class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${chosenSize === 'grande' ? 'bg-amber-500 text-charcoal-950 shadow' : 'text-cream-200/75 hover:text-cream-100'}"
+                  >
+                    Grande • ${formatBRL(item.priceGrande)}
+                  </button>
+                </div>
+              ` : `
+                <div class="py-1.5 px-3 rounded-xl bg-charcoal-900 border border-cream-200/10 text-xs text-cream-200/70 text-center">
+                  Unidade Gelada
+                </div>
+              `}
+
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-cream-200/50 block">Valor</span>
+                  <span class="text-xl font-serif font-extrabold text-amber-400">${formatBRL(displayPrice)}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addToCart(${item.id})"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-md shadow-terracotta-600/20 transition-all active:scale-95"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Adicionar ao Pedido</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. CARRINHO / SACOLA DE PEDIDOS & INTEGRAÇÃO WHATSAPP
+    // =========================================================================
+    const WHATSAPP_NUMBER = "551833661543";
+    let cart = [];
+    let selectedServiceMode = "Entrega sem contato";
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      const isPizza = item.category !== "bebidas";
+      const size = isPizza ? (selectedSizes[item.id] || "grande") : "único";
+      const sizeLabel = isPizza ? (size === "brotinho" ? "Brotinho (4 fatias)" : "Grande (8 fatias)") : "Unidade";
+      const price = isPizza
+        ? (size === "brotinho" ? item.priceBrotinho : item.priceGrande)
+        : item.priceSingle;
+
+      const cartKey = `${item.id}-${size}`;
+      const existing = cart.find(c => c.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          name: item.name,
+          sizeLabel,
+          price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`${item.name} (${sizeLabel}) adicionado ao pedido!`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function setServiceMode(mode) {
+      selectedServiceMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        if (btn.dataset.mode === mode) {
+          btn.className = "mode-btn active p-3 rounded-xl border text-center text-xs font-semibold transition-all bg-terracotta-500/20 border-terracotta-500 text-cream-50";
+        } else {
+          btn.className = "mode-btn p-3 rounded-xl border text-center text-xs font-semibold transition-all bg-charcoal-800 border-cream-200/10 text-cream-200/75";
+        }
+      });
+
+      const addrWrapper = document.getElementById("address-field-wrapper");
+      if (addrWrapper) {
+        addrWrapper.style.display = mode === "Entrega sem contato" ? "block" : "none";
+      }
+    }
+
+    function toggleChangeField() {
+      const payment = document.getElementById("payment-method").value;
+      const changeWrapper = document.getElementById("cash-change-wrapper");
+      if (changeWrapper) {
+        changeWrapper.classList.toggle("hidden", payment !== "Dinheiro");
+      }
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      const headerCount = document.getElementById("header-cart-count");
+      if (headerCount) headerCount.textContent = totalCount;
+
+      const mobileBar = document.getElementById("floating-cart-bar");
+      const mobileCount = document.getElementById("mobile-bar-count");
+      const mobileTotal = document.getElementById("mobile-bar-total");
+
+      if (mobileBar && mobileCount && mobileTotal) {
+        if (totalCount > 0) {
+          mobileBar.classList.remove("hidden");
+          mobileCount.textContent = totalCount;
+          mobileTotal.textContent = formatBRL(totalPrice);
+        } else {
+          mobileBar.classList.add("hidden");
+        }
+      }
+
+      const cartTotalEl = document.getElementById("cart-total-price");
+      if (cartTotalEl) cartTotalEl.textContent = formatBRL(totalPrice);
+
+      const container = document.getElementById("cart-items-container");
+      const formSec = document.getElementById("checkout-form-section");
+      const footerSec = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-charcoal-800 text-cream-200/30 flex items-center justify-center mx-auto text-2xl">
+              <i class="fa-solid fa-pizza-slice"></i>
+            </div>
+            <p class="font-serif text-lg font-bold text-cream-100">Sua sacola está vazia</p>
+            <p class="text-sm text-cream-200/60">Adicione pizzas ou bebidas do nosso cardápio para montar seu pedido.</p>
+            <button onclick="toggleCartModal(false)" class="mt-2 px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-sm font-semibold">
+              Explorar Cardápio
+            </button>
+          </div>
+        `;
+        formSec.classList.add("hidden");
+        footerSec.classList.add("hidden");
+        document.getElementById("order-summary-box").classList.add("hidden");
+        return;
+      }
+
+      formSec.classList.remove("hidden");
+      footerSec.classList.remove("hidden");
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-2xl bg-charcoal-950 border border-cream-200/10 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-semibold text-cream-50 text-sm">${item.name}</h4>
+            <p class="text-xs text-cream-200/60">${item.sizeLabel} • ${formatBRL(item.price)} un.</p>
+            <p class="text-sm font-bold text-amber-400 mt-1">${formatBRL(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-charcoal-900 border border-cream-200/15 rounded-xl p-1">
+            <button type="button" onclick="changeQty('${item.key}', -1)" class="w-7 h-7 rounded-lg hover:bg-charcoal-800 text-cream-100 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="w-6 text-center text-sm font-bold text-cream-50">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.key}', 1)" class="w-7 h-7 rounded-lg hover:bg-charcoal-800 text-cream-100 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildWhatsAppMessage(name, address, payment, cashChange, notes) {
+      const itemsLines = cart
+        .map(i => `• *${i.qty}x ${i.name}* (${i.sizeLabel}) — ${formatBRL(i.price * i.qty)}`)
+        .join("\n");
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      let message = `Olá, *Empório Pizzaria*! 🍕\nGostaria de fazer o seguinte pedido:\n\n`;
+      message += `👤 *Cliente:* ${name}\n`;
+      message += `🛎️ *Modalidade:* ${selectedServiceMode}\n`;
+
+      if (selectedServiceMode === "Entrega sem contato") {
+        message += `📍 *Endereço:* ${address} - Quatá/SP\n`;
+      }
+
+      message += `\n📋 *ITENS DO PEDIDO:*\n${itemsLines}\n`;
+
+      if (notes) {
+        message += `\n📝 *Observações:* ${notes}\n`;
+      }
+
+      message += `\n💳 *Pagamento:* ${payment}`;
+      if (payment === "Dinheiro" && cashChange) {
+        message += ` (Troco: ${cashChange})`;
+      }
+
+      message += `\n💰 *Total Estimado:* ${formatBRL(total)}`;
+      return message;
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Adicione pelo menos um item antes de enviar.", "warning");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const cashChange = document.getElementById("cash-change")?.value.trim() || "";
+      const notes = document.getElementById("order-notes").value.trim();
+
+      if (!name) {
+        showToast("Por favor, informe seu nome para enviar o pedido.", "warning");
+        document.getElementById("customer-name").focus();
+        return;
+      }
+
+      if (selectedServiceMode === "Entrega sem contato" && !address) {
+        showToast("Por favor, informe o endereço de entrega em Quatá - SP.", "warning");
+        document.getElementById("customer-address").focus();
+        return;
+      }
+
+      const summary = buildWhatsAppMessage(name, address, payment, cashChange, notes);
+
+      // Exibe prévia na sacola caso o usuário queira copiar manualmente também
+      document.getElementById("order-summary-text").textContent = summary;
+      document.getElementById("order-summary-box").classList.remove("hidden");
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      showToast("Abrindo WhatsApp da Empório Pizzaria com seu pedido!");
+    }
+
+    // =========================================================================
+    // 5. UTILITÁRIOS (Copiar Texto, Modais, Toasts)
+    // =========================================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Erro ao copiar:", err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyAddress() {
+      copyTextFallback("Empório Pizzaria - R. Dom Pedro II, 234, Quatá - SP, 19780-000");
+      showToast("Endereço copiado para a área de transferência!");
+    }
+
+    function copyOrderSummary() {
+      const text = document.getElementById("order-summary-text").textContent;
+      copyTextFallback(text);
+      showToast("Resumo do pedido copiado!");
+    }
+
+    function toggleCartModal(open) {
+      const modal = document.getElementById("cart-modal");
+      if (open) {
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      } else {
+        modal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const icon = document.getElementById("mobile-menu-icon");
+      const isHidden = menu.classList.contains("hidden");
+      if (isHidden) {
+        menu.classList.remove("hidden");
+        icon.classList.replace("fa-bars", "fa-xmark");
+      } else {
+        menu.classList.add("hidden");
+        icon.classList.replace("fa-xmark", "fa-bars");
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const borderColor = type === "warning" ? "border-amber-500" : "border-emerald-500";
+      const iconClass = type === "warning" ? "fa-circle-exclamation text-amber-400" : "fa-circle-check text-emerald-400";
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-charcoal-900/95 border ${borderColor} text-cream-50 text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(10px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Inicialização
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      checkOpenStatus();
+      renderMenu();
+      updateCartUI();
+      setInterval(checkOpenStatus, 60000);
+    });
+  </script>
+</body>
+</html>
